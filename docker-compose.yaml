@@ -1,0 +1,14 @@
+services:
+  app:
+   image: sumit1903/my-ball:latest
+   expose:
+     - "4000"
+   restart: always
+
+   nginx:
+    image: nginx:nginx
+    ports:
+     "80:80"
+    volumes:
+     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: always

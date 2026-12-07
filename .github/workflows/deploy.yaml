@@ -1,0 +1,38 @@
+name: Deploy docker image on EC2
+on:
+ push:
+  branches:
+    [main]
+
+jobs:
+  deploy:
+   runs-on: ubuntu-latest
+
+   steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Docker Login
+      uses: docker/login-action@v3
+      with:
+       username: ${{SECRETS.DOCKER_USERNAME}}
+       token: ${{SECRETS>DOCKER_PASSWORD}}
+
+    - name: Build image
+      uses: docker/build-push-action@v6
+      with:
+       context: .
+       push: true
+       tags: ${{SECRETS.DOCKER_USERNAME}}/my-ball:latest
+
+    - name: Deploy on EC2
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+       host: ${{SECRETS.EC2_HOST}}
+       username: ${{SECRETS.EC2_USERNAME}}
+       key: ${{SECRETS.EC2_KEY}}
+       script: |
+        set -e
+        docker compose pull
+        docker compose up -d --scale app=3
+        docker image prune -f  
