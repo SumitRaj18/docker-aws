@@ -29,8 +29,8 @@ jobs:
       uses: appleboy/ssh-action@v1.0.3
       with:
        host: ${{SECRETS.EC2_HOST}}
-       username: ${{SECRETS.EC2_Username}}
-       key: ${{SECRETS.EC2_Key}}
+       username: ${{SECRETS.EC2_USERNAME}}
+       key: ${{SECRETS.EC2_KEY}}
        script: |
         set -e
         docker compose pull
