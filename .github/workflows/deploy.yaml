@@ -33,6 +33,7 @@ jobs:
        key: ${{SECRETS.EC2_KEY}}
        script: |
         set -e
+        cd ~/myapp
         docker compose pull
         docker compose up -d --scale app=3
         docker image prune -f  
