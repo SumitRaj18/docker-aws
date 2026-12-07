@@ -16,7 +16,7 @@ jobs:
       uses: docker/login-action@v3
       with:
        username: ${{SECRETS.DOCKER_USERNAME}}
-       token: ${{SECRETS>DOCKER_PASSWORD}}
+       token: ${{SECRETS.DOCKER_PASSWORD}}
 
     - name: Build image
       uses: docker/build-push-action@v6
@@ -29,8 +29,8 @@ jobs:
       uses: appleboy/ssh-action@v1.0.3
       with:
        host: ${{SECRETS.EC2_HOST}}
-       username: ${{SECRETS.EC2_USERNAME}}
-       key: ${{SECRETS.EC2_KEY}}
+       username: ${{SECRETS.EC2_Username}}
+       key: ${{SECRETS.EC2_Key}}
        script: |
         set -e
         docker compose pull
