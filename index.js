@@ -3,7 +3,7 @@ import express from 'express'
 const app = express()
 
 app.get('/status',(req,res)=>{
-    res.send('Hello')
+    res.send('Hello Ji')
 })
 
 app.listen(4000,()=>{
