@@ -6,7 +6,7 @@ app.get('/status',(req,res)=>{
     res.send('Hello Ji')
 })
 app.get('/health',(req,res)=>{
-    console.log('OK')
+    res.send('OK')
 })
 
 app.listen(4000,()=>{
